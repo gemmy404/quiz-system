@@ -2,7 +2,9 @@ import {Body, Controller, Get, Param, Post} from '@nestjs/common';
 import {QuizSubmissionService} from './quiz-submission.service';
 import {SubmitAnswerDto} from "./dto/submit-answer.dto";
 import {ParseObjectIdPipe} from "@nestjs/mongoose";
+import {ApiTags} from "@nestjs/swagger";
 
+@ApiTags('Quiz Submission Controller')
 @Controller('api/v1/quizzes')
 export class QuizSubmissionController {
 
