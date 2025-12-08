@@ -1,6 +1,8 @@
 import {Module, ValidationPipe} from '@nestjs/common';
 import {ConfigModule} from "@nestjs/config";
 import {MongooseModule} from "@nestjs/mongoose";
+import {QuizModule} from './quiz/quiz.module';
+import {QuizSubmissionModule} from "./quiz-submission/quiz-submission.module";
 
 @Module({
     imports: [
@@ -8,6 +10,8 @@ import {MongooseModule} from "@nestjs/mongoose";
             isGlobal: true,
         }),
         MongooseModule.forRoot(process.env.DATABASE_URL!),
+        QuizModule,
+        QuizSubmissionModule,
     ],
     providers: [
         {
