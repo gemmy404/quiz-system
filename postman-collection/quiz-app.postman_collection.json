@@ -1,0 +1,187 @@
+{
+	"info": {
+		"_postman_id": "a8f7d297-1782-42ba-8aff-fdc48dff6159",
+		"name": "quiz-app",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36746116"
+	},
+	"item": [
+		{
+			"name": "create-quiz",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Full Stack Fundamentals Quiz\",\r\n  \"description\": \"A quiz covering basics of JavaScript, HTML, CSS, and backend concepts.\",\r\n  \"totalTime\": 8,\r\n  \"totalPoints\": 12,\r\n  \"isPublished\": true,\r\n  \"questions\": [\r\n    {\r\n      \"text\": \"What is the output of: console.log(typeof null)?\",\r\n      \"questionType\": \"MCQ\",\r\n      \"timeLimit\": 5,\r\n      \"points\": 5,\r\n      \"options\": [\r\n        { \"text\": \"\\\"object\\\"\", \"isCorrect\": true },\r\n        { \"text\": \"\\\"null\\\"\", \"isCorrect\": false },\r\n        { \"text\": \"\\\"undefined\\\"\", \"isCorrect\": false },\r\n        { \"text\": \"\\\"boolean\\\"\", \"isCorrect\": false }\r\n      ]\r\n    },\r\n    {\r\n      \"text\": \"Which HTML element is used to insert a line break?\",\r\n      \"questionType\": \"MCQ\",\r\n      \"timeLimit\": 2,\r\n      \"points\": 3,\r\n      \"options\": [\r\n        { \"text\": \"<br>\", \"isCorrect\": true },\r\n        { \"text\": \"<lb>\", \"isCorrect\": false },\r\n        { \"text\": \"<break>\", \"isCorrect\": false },\r\n        { \"text\": \"<newline>\", \"isCorrect\": false }\r\n      ]\r\n    },\r\n    {\r\n      \"text\": \"Which HTTP status code means 'Unauthorized'?\",\r\n      \"questionType\": \"MCQ\",\r\n      \"timeLimit\": 1,\r\n      \"points\": 4,\r\n      \"options\": [\r\n        { \"text\": \"401\", \"isCorrect\": true },\r\n        { \"text\": \"403\", \"isCorrect\": false },\r\n        { \"text\": \"404\", \"isCorrect\": false },\r\n        { \"text\": \"400\", \"isCorrect\": false }\r\n      ]\r\n    }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "find-all-quizzes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes?size=10",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "find-questions-by-quiz-id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes/6935eb306ea386b12500f42c/questions",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes",
+						"6935eb306ea386b12500f42c",
+						"questions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "submit-answers",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": 1,\r\n    \"answers\": [\r\n    {\r\n        \"questionId\": \"6935eb306ea386b12500f42e\",\r\n        \"selectedOptionId\": \"6935eb306ea386b12500f42f\"\r\n    },\r\n    {\r\n        \"questionId\": \"6935eb306ea386b12500f433\",\r\n        \"selectedOptionId\": \"6935eb306ea386b12500f435\"\r\n    },\r\n    {\r\n        \"questionId\": \"6935eb306ea386b12500f438\",\r\n        \"selectedOptionId\": \"6935eb306ea386b12500f439\"\r\n    }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes/6935eb306ea386b12500f42c/submit",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes",
+						"6935eb306ea386b12500f42c",
+						"submit"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-quiz-submissions",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes/6935eb306ea386b12500f42c/submissions",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes",
+						"6935eb306ea386b12500f42c",
+						"submissions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-user-answers",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/v1/quizzes/6935eb306ea386b12500f42c/submissions/6935ebf3dd28a8ddc75783c6",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"quizzes",
+						"6935eb306ea386b12500f42c",
+						"submissions",
+						"6935ebf3dd28a8ddc75783c6"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": ""
+		}
+	]
+}
